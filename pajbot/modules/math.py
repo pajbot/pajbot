@@ -43,9 +43,17 @@ class PBMath:
         return PBMath.eval_(ast.parse(expr, mode="eval").body)
 
     @staticmethod
+    def _isnumber(node) -> bool:
+        return (
+            isinstance(node, ast.Constant)
+            and isinstance(node.value, (int, float, complex))
+            and not isinstance(node.value, bool)
+        )
+
+    @staticmethod
     def eval_(node):
-        if isinstance(node, ast.Num):  # <number>
-            return node.n
+        if PBMath._isnumber(node):  # <number>
+            return node.value
 
         if isinstance(node, ast.BinOp):  # <left> <operator> <right>
             return PBMath.operators[type(node.op)](PBMath.eval_(node.left), PBMath.eval_(node.right))

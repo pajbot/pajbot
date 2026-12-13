@@ -8,6 +8,7 @@ The supported Python versions are now 3.11, 3.12, 3.13, and 3.14.
 
 - Bugfix: Actually apply CSRF protection to web forms. (#2875)
 - Bugfix: Provide better error handling if command creation failed, or ran into any non-fatal errors. (#2888)
+- Bugfix: Fixed the `!math` command failing on Python 3.14. (#2916)
 - Dev: Clean up and update some dependencies. (#2874)
 
 ## v1.72
