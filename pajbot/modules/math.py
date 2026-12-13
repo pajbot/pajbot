@@ -44,8 +44,14 @@ class PBMath:
 
     @staticmethod
     def eval_(node):
-        if isinstance(node, ast.Num):  # <number>
-            return node.n
+        # <number>; ast.Num was removed in Python 3.14, and like it this
+        # leaves out booleans and strings
+        if (
+            isinstance(node, ast.Constant)
+            and isinstance(node.value, (int, float, complex))
+            and not isinstance(node.value, bool)
+        ):
+            return node.value
 
         if isinstance(node, ast.BinOp):  # <left> <operator> <right>
             return PBMath.operators[type(node.op)](PBMath.eval_(node.left), PBMath.eval_(node.right))
